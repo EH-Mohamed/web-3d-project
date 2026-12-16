@@ -5,13 +5,11 @@ import { createForest } from './world/createForest.js';
 import { createCharacter } from './world/createCharacter.js';
 import { createStations } from './world/createStations.js';
 
-// State
 let currentLang = 'ar';
 let activeStationId = null;
 let nearbyStationId = null;
 const completedStations = new Set();
 
-// DOM elements
 const canvas = document.getElementById('scene-canvas');
 const hudTitle = document.getElementById('hud-title');
 const hudSubtitle = document.getElementById('hud-subtitle');
@@ -38,7 +36,6 @@ const quizQuestion = document.getElementById('quiz-question');
 const quizOptions = document.getElementById('quiz-options');
 const quizFeedback = document.getElementById('quiz-feedback');
 
-// Three.js Setup
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -55,12 +52,10 @@ const { stations, update: updateStations, markCompleted } = createStations(
   forest.stationPositions
 );
 
-// Add station pedestals as colliders
 for (const st of stations) {
   forest.colliders.push({ x: st.position.x, z: st.position.z, radius: 1.85 });
 }
 
-// Camera orbit state
 let camYaw = 0;
 let camPitch = 0.48;
 let camDistance = 9.5;
@@ -68,12 +63,10 @@ let isDragging = false;
 let dragMoved = false;
 let prevPointer = { x: 0, y: 0 };
 
-// Movement state
 const keys = new Set();
 let walkTarget = null;
 let pendingOpenStation = null;
 
-// Raycaster for ground/station clicks
 const raycaster = new THREE.Raycaster();
 const pointerNDC = new THREE.Vector2();
 
@@ -106,9 +99,6 @@ function updateProgressHUD() {
   }
 }
 
-/**
- * Minimal safe Python subset evaluator for print(), variable assignment, and simple for-loops.
- */
 function runSimplePython(code) {
   const env = {};
   const logs = [];
@@ -272,7 +262,6 @@ function closeModal() {
   lessonModal.classList.add('hidden');
 }
 
-// Event Listeners
 langToggle.addEventListener('click', () => {
   currentLang = currentLang === 'ar' ? 'en' : 'ar';
   applyLanguage();
@@ -296,7 +285,6 @@ for (const id of ['python', 'javascript', 'html']) {
     if (dist <= 3.6) {
       openStation(id);
     } else {
-      // Walk to a spot right in front of the station, then open it
       const dirToCenter = st.position.clone().negate().normalize();
       walkTarget = st.position.clone().addScaledVector(dirToCenter, 2.7);
       pendingOpenStation = id;
@@ -340,7 +328,6 @@ window.addEventListener('pointerup', (e) => {
   isDragging = false;
   if (dragMoved || activeStationId) return;
 
-  // Click-to-move or click station
   pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointerNDC, camera);
@@ -382,7 +369,6 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// Helper: resolve circle collisions
 function resolveCollisions(pos) {
   const charRadius = 0.55;
   for (const col of forest.colliders) {
@@ -403,7 +389,6 @@ function resolveCollisions(pos) {
   }
 }
 
-// Main animation loop
 const clock = new THREE.Clock();
 applyLanguage();
 updateProgressHUD();
@@ -458,7 +443,6 @@ function animate() {
   forest.update(elapsed);
   updateStations(elapsed);
 
-  // Proximity check
   let closestId = null;
   let closestDist = Infinity;
   for (const st of stations) {
@@ -478,7 +462,6 @@ function animate() {
     proximityPrompt.classList.add('hidden');
   }
 
-  // Smooth third-person camera
   const targetLookAt = new THREE.Vector3(
     character.root.position.x,
     1.55,

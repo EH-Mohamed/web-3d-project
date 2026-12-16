@@ -1,8 +1,5 @@
 import * as THREE from 'three';
 
-/**
- * Creates a stylized 3D explorer character with articulated limbs for walking & idle animations.
- */
 export function createCharacter(scene) {
   const root = new THREE.Group();
 
@@ -20,25 +17,21 @@ export function createCharacter(scene) {
   const bodyGroup = new THREE.Group();
   root.add(bodyGroup);
 
-  // Torso
   const torso = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.78, 0.42), jacketMat);
   torso.position.y = 1.15;
   torso.castShadow = true;
   bodyGroup.add(torso);
 
-  // Explorer backpack
   const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.56, 0.26), packMat);
   backpack.position.set(0, 1.18, -0.3);
   backpack.castShadow = true;
   bodyGroup.add(backpack);
 
-  // Head
   const head = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.48, 0.48), skinMat);
   head.position.y = 1.84;
   head.castShadow = true;
   bodyGroup.add(head);
 
-  // Tech explorer cap & visor
   const cap = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.18, 0.52), jacketMat);
   cap.position.set(0, 2.06, 0);
   cap.castShadow = true;
@@ -48,7 +41,6 @@ export function createCharacter(scene) {
   visor.position.set(0, 1.88, 0.24);
   bodyGroup.add(visor);
 
-  // Arms (pivoted at shoulders)
   const leftArmPivot = new THREE.Group();
   leftArmPivot.position.set(-0.46, 1.46, 0);
   const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.62, 0.22), jacketMat);
@@ -65,7 +57,6 @@ export function createCharacter(scene) {
   rightArmPivot.add(rightArm);
   bodyGroup.add(rightArmPivot);
 
-  // Legs (pivoted at hips)
   const leftLegPivot = new THREE.Group();
   leftLegPivot.position.set(-0.18, 0.76, 0);
   const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.72, 0.26), pantsMat);

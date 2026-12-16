@@ -1,17 +1,11 @@
 import * as THREE from 'three';
 
-/**
- * Creates the 3D forest environment, lighting, terrain, trees, rocks, and fireflies.
- * Returns colliders and an update(elapsed) animation callback.
- */
 export function createForest(scene) {
   const colliders = [];
 
-  // Atmosphere & Fog
   scene.background = new THREE.Color(0x0b1f1a);
   scene.fog = new THREE.FogExp2(0x0b1f1a, 0.017);
 
-  // Lighting
   const hemiLight = new THREE.HemisphereLight(0x88f5c8, 0x162b1f, 0.95);
   hemiLight.position.set(0, 30, 0);
   scene.add(hemiLight);
@@ -30,7 +24,6 @@ export function createForest(scene) {
   sunLight.shadow.bias = -0.0005;
   scene.add(sunLight);
 
-  // Forest ground
   const groundGeo = new THREE.CircleGeometry(65, 64);
   const groundMat = new THREE.MeshStandardMaterial({
     color: 0x1a3a2a,
@@ -43,7 +36,6 @@ export function createForest(scene) {
   ground.name = 'ground';
   scene.add(ground);
 
-  // Central clearing ring
   const clearingGeo = new THREE.CircleGeometry(6.5, 40);
   const clearingMat = new THREE.MeshStandardMaterial({
     color: 0x254d38,
@@ -56,15 +48,14 @@ export function createForest(scene) {
   clearing.name = 'ground';
   scene.add(clearing);
 
-  // Decorative stone paths leading toward the 3 stations
   const stoneMat = new THREE.MeshStandardMaterial({
     color: 0x4b5e57,
     roughness: 0.85,
   });
   const stationAngles = [
-    Math.PI * 0.75, // Python
-    Math.PI * 0.12, // JavaScript
-    -Math.PI * 0.52, // HTML
+    Math.PI * 0.75,
+    Math.PI * 0.12,
+    -Math.PI * 0.52,
   ];
   for (const angle of stationAngles) {
     for (let step = 2.6; step <= 12.2; step += 1.45) {
@@ -83,7 +74,6 @@ export function createForest(scene) {
     }
   }
 
-  // Reusable materials for trees and rocks
   const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3222, roughness: 0.9 });
   const pineMats = [
     new THREE.MeshStandardMaterial({ color: 0x165b3c, roughness: 0.85 }),
@@ -123,7 +113,6 @@ export function createForest(scene) {
     colliders.push({ x, z, radius: 0.75 * scale });
   }
 
-  // Place outer forest ring & scattered mid-forest trees avoiding clearing and station plazas
   const stationPositions = [
     { x: Math.cos(stationAngles[0]) * 14, z: Math.sin(stationAngles[0]) * 14 },
     { x: Math.cos(stationAngles[1]) * 14, z: Math.sin(stationAngles[1]) * 14 },
@@ -138,9 +127,8 @@ export function createForest(scene) {
     return true;
   }
 
-  // Deterministic pseudo-random placement so layout is balanced every load
   for (let i = 0; i < 95; i++) {
-    const angle = i * 2.39996; // Golden angle
+    const angle = i * 2.39996;
     const radius = 8.5 + Math.sqrt(i / 95) * 32;
     const x = Math.cos(angle) * radius;
     const z = Math.sin(angle) * radius;
@@ -149,7 +137,6 @@ export function createForest(scene) {
     addTree(x, z, scale);
   }
 
-  // Rocks & bushes for visual richness
   for (let i = 0; i < 28; i++) {
     const angle = i * 1.93 + 0.4;
     const radius = 6.8 + ((i * 7) % 24);
@@ -170,7 +157,6 @@ export function createForest(scene) {
     colliders.push({ x, z, radius: 0.65 });
   }
 
-  // Glowing fireflies particle system
   const fireflyCount = 90;
   const fireflyGeo = new THREE.BufferGeometry();
   const fireflyPositions = new Float32Array(fireflyCount * 3);

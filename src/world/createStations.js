@@ -28,9 +28,6 @@ function createLabelSprite(text, accentHex) {
   return sprite;
 }
 
-/**
- * Creates the 3 interactive learning stations (Python, JavaScript, HTML) in the forest.
- */
 export function createStations(scene, positions) {
   const configs = [
     { id: 'python', label: 'Python', color: 0x10b981, hex: '#10b981', pos: positions[0] },
@@ -44,7 +41,6 @@ export function createStations(scene, positions) {
     const group = new THREE.Group();
     group.position.set(cfg.pos.x, 0, cfg.pos.z);
 
-    // Stone pedestal
     const pedestal = new THREE.Mesh(
       new THREE.CylinderGeometry(1.45, 1.75, 0.65, 8),
       new THREE.MeshStandardMaterial({ color: 0x263832, roughness: 0.8 })
@@ -55,7 +51,6 @@ export function createStations(scene, positions) {
     pedestal.userData.stationId = cfg.id;
     group.add(pedestal);
 
-    // Glowing ring on ground
     const ring = new THREE.Mesh(
       new THREE.RingGeometry(1.9, 2.2, 32),
       new THREE.MeshBasicMaterial({
@@ -69,7 +64,6 @@ export function createStations(scene, positions) {
     ring.position.y = 0.04;
     group.add(ring);
 
-    // Floating crystal
     const crystalMat = new THREE.MeshStandardMaterial({
       color: cfg.color,
       emissive: cfg.color,
@@ -83,7 +77,6 @@ export function createStations(scene, positions) {
     crystal.userData.stationId = cfg.id;
     group.add(crystal);
 
-    // Orbiting halo ring
     const halo = new THREE.Mesh(
       new THREE.TorusGeometry(1.15, 0.055, 10, 32),
       new THREE.MeshStandardMaterial({
@@ -96,12 +89,10 @@ export function createStations(scene, positions) {
     halo.rotation.x = Math.PI * 0.32;
     group.add(halo);
 
-    // Point light
     const light = new THREE.PointLight(cfg.color, 2.4, 9);
     light.position.y = 2.2;
     group.add(light);
 
-    // 3D floating sign
     const label = createLabelSprite(cfg.label, cfg.hex);
     label.position.y = 3.55;
     label.userData.stationId = cfg.id;
