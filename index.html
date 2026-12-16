@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeForest 3D — غابة تعلّم البرمجة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="brand-card glass">
+          <div class="brand-badge">3D</div>
+          <div>
+            <h1 id="hud-title">غابة البرمجة ثلاثية الأبعاد</h1>
+            <p id="hud-subtitle">استكشف الغابة وتعلّم Python و JavaScript و HTML</p>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <div class="progress-card glass" id="progress-card">
+            <span id="progress-label">التقدّم</span>
+            <strong id="progress-count">0 / 3</strong>
+            <div class="station-pills">
+              <button class="pill" data-station="python" id="pill-python">Python</button>
+              <button class="pill" data-station="javascript" id="pill-javascript">JS</button>
+              <button class="pill" data-station="html" id="pill-html">HTML</button>
+            </div>
+          </div>
+
+          <button class="btn-glass" id="lang-toggle" title="Switch Language">EN</button>
+        </div>
+      </header>
+
+      <!-- Bottom Controls Hint -->
+      <div class="hud-bottom">
+        <div class="controls-hint glass" id="controls-hint">
+          <span><strong>WASD / الأسهم</strong> للتحرّك</span>
+          <span>•</span>
+          <span><strong>اسحب الماوس</strong> لتدوير الكاميرا</span>
+          <span>•</span>
+          <span><strong>انقر على الأرض</strong> للمشي</span>
+          <span>•</span>
+          <span><strong>E</strong> لفتح المحطة القريبة</span>
+        </div>
+      </div>
+
+      <!-- Proximity Prompt -->
+      <button class="proximity-prompt glass hidden" id="proximity-prompt">
+        <span class="prompt-key">E</span>
+        <span id="proximity-text">افتح محطة التعلّم</span>
+      </button>
+
+      <!-- Learning Modal -->
+      <div class="modal-backdrop hidden" id="lesson-modal">
+        <div class="modal-card glass" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <div class="modal-title-group">
+              <span class="lang-tag" id="modal-tag">PYTHON</span>
+              <h2 id="modal-title"></h2>
+            </div>
+            <button class="close-btn" id="close-modal" aria-label="Close">✕</button>
+          </div>
+
+          <div class="modal-body">
+            <p class="lesson-desc" id="lesson-desc"></p>
+
+            <div class="concepts-grid" id="concepts-grid"></div>
+
+            <div class="playground-box">
+              <div class="playground-header">
+                <span id="playground-label">مثال تفاعلي</span>
+                <button class="btn-run" id="run-code-btn">تشغيل المثال ▶</button>
+              </div>
+              <textarea id="code-editor" spellcheck="false" dir="ltr"></textarea>
+              <div class="output-box" id="code-output" dir="ltr"></div>
+              <iframe id="html-preview" class="html-preview hidden" sandbox="allow-scripts"></iframe>
+            </div>
+
+            <div class="quiz-box" id="quiz-box">
+              <h3 id="quiz-heading">تحدّي سريع لإكمال المحطة</h3>
+              <p id="quiz-question"></p>
+              <div class="quiz-options" id="quiz-options"></div>
+              <p class="quiz-feedback" id="quiz-feedback"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
